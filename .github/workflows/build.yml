@@ -1,4 +1,4 @@
-name: Build APK
+name: Build KONA AI V2
 on: [push, workflow_dispatch]
 
 jobs:
@@ -13,9 +13,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip KONA-AI-Android.zip
+      - run: unzip KONA-AI-Android-v2.zip
       - run: gradle -p KONA-AI assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: KONA-AI
+          name: KONA-AI-V2
           path: KONA-AI/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
